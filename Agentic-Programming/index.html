@@ -59,6 +59,7 @@
             </div>
             <p class="storage-note">Recipes are saved in this browser only.</p>
             <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
+            <button id="reset-defaults" class="reset-button" type="button">Reset to Defaults</button>
           </div>
         </form>
       </section>
@@ -86,6 +87,18 @@
         <p class="footnote">Starting points are guides, not guarantees. Taste and adjust one variable at a time.</p>
       </section>
     </main>
+    <div id="delete-dialog" class="confirm-dialog" hidden>
+      <div class="dialog-backdrop" data-dialog-cancel></div>
+      <section class="dialog-card" role="alertdialog" aria-modal="true" aria-labelledby="delete-dialog-title">
+        <p class="eyebrow">Delete saved recipe</p>
+        <h2 id="delete-dialog-title">Delete this recipe?</h2>
+        <p>Are you sure you want to delete <strong id="delete-recipe-name"></strong>?</p>
+        <div class="dialog-actions">
+          <button id="cancel-delete" class="cancel-button" type="button">Cancel</button>
+          <button id="confirm-delete" class="delete-confirm-button" type="button">Delete</button>
+        </div>
+      </section>
+    </div>
     <script src="app.js"></script>
   </body>
 </html>

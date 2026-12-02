@@ -171,3 +171,38 @@ The user requested a recipe name field, Save Recipe button, saved-recipes list w
 
 - Manual browser verification is still required for save, page refresh persistence, load restoration, delete behavior, and browser storage failure behavior.
 - Saved records are intentionally local to the current browser and are not synchronized or exported.
+
+## Milestone 5 — Delete confirmation and reset defaults
+
+### Agent role and work
+
+The implementation agent added a custom delete-confirmation dialog and a reset-to-defaults workflow while preserving browser-local saved recipes.
+
+### User feedback and decisions
+
+The user requested named confirmation with Cancel/Delete choices, deletion only after confirmation, a Reset to Defaults button, synchronized control restoration, cleared name and validation messages, recalculation of the default recipe, and preservation of saved recipes.
+
+### Changes made
+
+- Added a confirmation dialog that displays the saved recipe name and provides explicit Cancel and Delete buttons.
+- Delete now opens the dialog first; localStorage and the saved list change only after Delete is confirmed.
+- Added a shared `DEFAULTS` definition used by `RecipeInputModel` at startup and by `resetToDefaults()`.
+- Added Reset to Defaults, restoring dose, ratio, roast, all taste preferences, and Hot mode.
+- Reset synchronizes sliders and number inputs, clears the recipe name and validation message, clears save feedback, and recalculates the default recipe.
+- Reset does not modify saved recipes.
+- Updated README documentation for confirmation, reset behavior, and persistence.
+
+### Verification results
+
+- Confirmed the confirmation dialog, saved recipe name rendering, Cancel/Delete controls, and delayed delete path are present in the project files.
+- Confirmed `DEFAULTS` is used for both model startup and reset.
+- Confirmed reset updates dose, ratio, roast, mode, all preference controls, recipe name, validation message, and recalculation without calling storage deletion.
+- Confirmed the existing localStorage save/load/delete paths remain connected to the saved-recipes list.
+- Ran `git diff --check`; it completed without whitespace errors.
+- No browser session was available for actual click-through confirmation, cancellation, reset, or refresh-persistence testing.
+- Node.js is not installed, so `node --check app.js` could not be run.
+
+### Remaining issues
+
+- Manual browser verification is still required for dialog focus/interaction, cancellation, confirmed deletion, reset display, and persistence after refresh.
+- Saved records remain local to the current browser and are not synchronized or exported.

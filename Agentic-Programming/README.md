@@ -36,7 +36,7 @@ Agent logs:
 
 ## Saving recipes
 
-Enter a recipe name and select **Save Recipe**. The saved record includes every input and the generated recipe. Saved recipes appear in the list with **Load** and **Delete** actions and persist through page refreshes using `localStorage`. Recipes are saved in the current browser only; clearing browser storage or using another browser/device will not transfer them. The interface reports successful saves, loads, deletes, and storage failures.
+Enter a recipe name and select **Save Recipe**. The saved record includes every input and the generated recipe. Saved recipes appear in the list with **Load** and **Delete** actions and persist through page refreshes using `localStorage`. Delete opens a confirmation dialog showing the recipe name, with explicit Cancel and Delete choices. **Reset to Defaults** restores the shared initial inputs and recalculates the default recipe without changing saved records. Recipes are saved in the current browser only; clearing browser storage or using another browser/device will not transfer them. The interface reports successful saves, loads, deletes, cancellations, and storage failures.
 
 ## Research notes
 
