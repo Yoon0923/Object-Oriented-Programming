@@ -65,3 +65,17 @@ JavaScript does not require formal interfaces. ISP is represented by structural,
 - Created the project folder and initial README.
 - Updated the plan to include a graphical web interface, roast levels, and adjustable taste preferences.
 - Agent-specific planning and milestone history are maintained in `logs/implementation.md`, `logs/review.md`, and `logs/testing.md`.
+
+## Screenshots
+
+### Hot Recipe
+
+![Hot coffee recipe](images/hot-recipe.png)
+
+### Iced Recipe
+
+![Iced coffee recipe](images/iced-recipe.png)
+
+### Saved Recipes
+
+![Saved recipes](images/saved-recipes.png)
