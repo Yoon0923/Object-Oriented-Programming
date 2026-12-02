@@ -50,7 +50,7 @@ The first milestone scope was the approved implementation target. Iced-water bal
 - Added bounded roast and taste temperature adjustments, roast/grind guidance, and sweetness/body-dependent pour shares.
 - Updated `README.md` with calculation rules, source links, experimental assumptions, ISP explanation, and run instructions.
 
-### Verification results
+### Agent-performed verification results
 
 - Confirmed the expected project files exist.
 - Searched the files and confirmed the water-budget terminology, yield calculation, experimental-rule documentation, and OOP classes are present.
@@ -87,7 +87,7 @@ The user requested a fixed `1 :` ratio prefix with an editable denominator, a `c
 - Kept roast and all four preference adjustments in the shared calculator path for both modes.
 - Updated README rules, run/check instructions, and estimated-yield wording for iced coffee.
 
-### Verification results
+### Agent-performed verification results
 
 - Ran a calculation check for 20 g at ratio 16.7: total budget 334 g; hot mode 334 g brewing water and 0 g ice; iced mode 217.1 g brewing water and 116.9 g ice; iced pours summed to 217.1 g.
 - Ran a decimal-ratio check for 20 g at ratio 16.5: total budget 330 g; iced mode 214.5 g brewing water and 115.5 g ice; iced pours summed to 214.5 g.
@@ -122,7 +122,7 @@ The user requested removal of the fixed ratio prefix while retaining the `coffee
 - Calculated iced amount as `total water budget − brewing water`, preserving the displayed budget.
 - Updated the README’s calculation rule for whole-gram pours and iced consistency.
 
-### Verification results
+### Agent-performed verification results
 
 - Hot, 20 g at ratio 16.7: budget 334 g, brewing water 334 g, ice 0 g, pours `50, 100, 90, 94`, cumulative `50, 150, 240, 334`.
 - Iced, 20 g at ratio 16.7: budget 334 g, brewing water 217 g, ice 117 g, pours `33, 65, 59, 60`, cumulative `33, 98, 157, 217`.
@@ -159,7 +159,7 @@ The user requested a recipe name field, Save Recipe button, saved-recipes list w
 - Added the note that recipes are saved in the current browser.
 - Updated README scope, run/check instructions, and saving documentation.
 
-### Verification results
+### Agent-performed verification results
 
 - Confirmed the save controls, saved-list container, Load/Delete labels, `localStorage` key, input snapshot, generated recipe snapshot, and restore logic are present in the project files.
 - Confirmed the README explicitly cancels internet recipe search and documents browser-local persistence.
@@ -192,7 +192,7 @@ The user requested named confirmation with Cancel/Delete choices, deletion only 
 - Reset does not modify saved recipes.
 - Updated README documentation for confirmation, reset behavior, and persistence.
 
-### Verification results
+### Agent-performed verification results
 
 - Confirmed the confirmation dialog, saved recipe name rendering, Cancel/Delete controls, and delayed delete path are present in the project files.
 - Confirmed `DEFAULTS` is used for both model startup and reset.
@@ -206,3 +206,36 @@ The user requested named confirmation with Cancel/Delete choices, deletion only 
 
 - Manual browser verification is still required for dialog focus/interaction, cancellation, confirmed deletion, reset display, and persistence after refresh.
 - Saved records remain local to the current browser and are not synchronized or exported.
+
+## Verification attribution and current status
+
+### User-reported checks
+
+The user manually verified these browser behaviors, and all passed:
+
+- Saved recipes remain after refreshing.
+- Load restores the saved inputs and recipe.
+- Canceling deletion preserves the recipe.
+- Confirming deletion removes the recipe.
+- Reset restores default inputs and preserves saved recipes.
+
+These checks are separate from the agent-performed verification listed below.
+
+### Agent-performed checks across the iterations
+
+- Inspected the current HTML, CSS, JavaScript, README, and implementation log to reconcile the history with the code that exists now.
+- Used project searches to confirm the current controls and classes for roast/taste preferences, hot/iced modes, ratio handling, localStorage, saving/loading/deletion, confirmation, and reset.
+- Used PowerShell arithmetic checks for hot and iced totals, decimal ratios, integer pours, cumulative values, and the water-budget invariant.
+- Ran `git diff --check` during the implementation iterations; it completed without whitespace errors each time it was run.
+- Attempted JavaScript syntax checking with `node --check app.js`; Node.js was unavailable in the environment.
+- No browser automation or manual browser interaction was performed by the implementation agent.
+
+### Current completed features
+
+The inspected code currently contains the responsive graphical app, roast-level adjustment rules, combined independent taste preferences, hot and iced recipes, a 35% iced default, integer pour totals, synchronized controls, local recipe saving/loading/deletion, named delete confirmation, and Reset to Defaults using the shared `DEFAULTS` definition. Internet recipe search is canceled and no search feature is present.
+
+### Current remaining work
+
+- User-reported browser checks now cover save persistence after refresh, loading, delete cancellation, confirmed deletion, and reset preservation. Manual verification is still unreported for dialog focus, slider synchronization, validation display, and responsive presentation.
+- Review and testing agents still need to maintain their own logs and perform their assigned evaluations.
+- The iced fraction and preference-adjustment equations remain documented experimental assumptions.
