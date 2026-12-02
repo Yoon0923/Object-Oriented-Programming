@@ -101,3 +101,39 @@ The user requested a fixed `1 :` ratio prefix with an editable denominator, a `c
 
 - Manual browser verification is still needed for radio-button mode switching, number-input validation, slider synchronization, and responsive layout.
 - The 35% iced fraction and taste-adjustment equations remain documented starting assumptions for the lab and may need review-agent feedback.
+
+## Milestone 3 — Whole-gram pour targets
+
+### Agent role and work
+
+The implementation agent simplified the ratio presentation and changed the pour allocation to use a whole-gram brewing-water target.
+
+### User feedback and decisions
+
+The user requested removal of the fixed ratio prefix while retaining the `coffee : water` label, whole-gram pour and cumulative displays, whole-gram brewing-water allocation, exact rounding distribution, and consistent iced budget arithmetic.
+
+### Changes made
+
+- Removed the fixed `1 :` prefix and its styling. The editable denominator and `coffee : water` label remain.
+- Rounded the brewing-water target to a whole gram before allocating pours.
+- Rounded the first three pours to whole grams and assigned the final pour the exact remaining grams.
+- Calculated cumulative water from the integer pours rather than independently rounded values.
+- Kept the summary and iced explanation tied to the same `recipe.brewingWater` value.
+- Calculated iced amount as `total water budget − brewing water`, preserving the displayed budget.
+- Updated the README’s calculation rule for whole-gram pours and iced consistency.
+
+### Verification results
+
+- Hot, 20 g at ratio 16.7: budget 334 g, brewing water 334 g, ice 0 g, pours `50, 100, 90, 94`, cumulative `50, 150, 240, 334`.
+- Iced, 20 g at ratio 16.7: budget 334 g, brewing water 217 g, ice 117 g, pours `33, 65, 59, 60`, cumulative `33, 98, 157, 217`.
+- Hot, 20 g at decimal ratio 16.5: budget 330 g, brewing water 330 g, ice 0 g, pours `50, 99, 89, 92`, cumulative `50, 149, 238, 330`.
+- Iced, 20 g at decimal ratio 16.5: budget 330 g, brewing water 214 g, ice 116 g, pours `32, 64, 58, 60`, cumulative `32, 96, 154, 214`.
+- Confirmed `brewing water + ice` equals the total budget in all four checks.
+- Confirmed the fixed `1 :` prefix is absent from `index.html`.
+- Ran `git diff --check`; it completed without whitespace errors.
+- Node.js and browser automation remain unavailable, so no automated JavaScript or interactive browser test was performed.
+
+### Remaining issues
+
+- Manual browser verification is still needed for visual formatting of whole-gram values and mode switching.
+- The 35% iced fraction and taste-adjustment equations remain documented starting assumptions for the lab.

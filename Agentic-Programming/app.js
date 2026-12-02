@@ -39,7 +39,8 @@ class RecipeCalculator {
     const grindOffset = round(roast.grind + taste.grind, 1);
     // Iced assumption: 35% of the total water budget is ice placed in the server.
     const iceFraction = model.mode === "iced" ? 0.35 : 0;
-    const ice = round(budget * iceFraction); const brewingWater = round(budget - ice);
+    const brewingWater = Math.round(budget * (1 - iceFraction));
+    const ice = round(budget - brewingWater);
     // Temporary assumption: 2 g of brewing water is retained per gram of coffee.
     const retained = model.dose * 2; const yieldAmount = round(Math.max(0, budget - retained));
     // Sweetness and body alter the pour distribution, not only the prose explanation.
@@ -47,7 +48,7 @@ class RecipeCalculator {
     const shares = [clamp(.15 + .02 * b - .01 * s, .12, .2), clamp(.30 + .03 * s + .02 * b, .25, .37), clamp(.27 + .02 * s - .01 * b, .22, .32)];
     shares.push(1 - shares.reduce((sum, share) => sum + share, 0));
     const times = ["0:00–0:30", "0:30–1:15", "1:15–2:00", "2:00–2:45"];
-    let cumulative = 0; const pours = shares.map((share, index) => { const amount = round(index === shares.length - 1 ? brewingWater - cumulative : brewingWater * share); cumulative = round(cumulative + amount); return { number: index + 1, time: times[index], amount, cumulative }; });
+    let cumulative = 0; const pours = shares.map((share, index) => { const amount = Math.round(index === shares.length - 1 ? brewingWater - cumulative : brewingWater * share); cumulative += amount; return { number: index + 1, time: times[index], amount, cumulative }; });
     return { budget, brewingWater, ice, iceFraction, retained, yieldAmount, temperature, grindOffset, pours, mode: model.mode, roast: model.roast, preferences: model.preferences };
   }
 }
