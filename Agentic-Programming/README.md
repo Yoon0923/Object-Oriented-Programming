@@ -6,7 +6,23 @@ Pour-Over Recipe Builder is a responsive browser application for turning a coffe
 
 ### Concrete usage example
 
-With the defaults—20 g dose, 16.7 coffee:water ratio, medium roast, all preferences at 5, and Hot selected—the app produces a 334 g total water budget, 334 g brewing water, 0 g ice, and integer pours of 50 g, 100 g, 90 g, and 94 g. Select Iced for the same inputs and the current 35% ice assumption produces 217 g brewing water, 117 g ice, and pours of 33 g, 65 g, 59 g, and 60 g. Enter a recipe name, select **Save Recipe**, refresh the page, and use **Load** to restore it.
+For a hot recipe, enter 20 g of coffee, a 1:15 ratio,
+medium roast, and all taste preferences at 5. The app
+shows 300 g of brewing water, no ice, and a suggested
+temperature of 92.5°C. The four pours are 45 g, 90 g,
+81 g, and 84 g, totaling 300 g.
+
+For an iced recipe, enter 20 g of coffee, a 1:8 ratio,
+medium roast, and all preferences at 5. The app shows
+104 g of brewing water and 56 g of ice. The four pours
+are 16 g, 31 g, 28 g, and 29 g, totaling 104 g.
+
+The saved-recipe screenshot shows “Test Recipe V1” with
+20 g of coffee, a 1:10 ratio, light roast, sweetness 5,
+acidity 10, bitterness 3, and body 4. This recipe uses
+130 g of brewing water and 70 g of ice, with a suggested
+temperature of 96°C. Users can save a named recipe and
+select Load to restore its settings and results.
 
 ## Current scope
 
