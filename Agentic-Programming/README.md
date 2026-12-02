@@ -1,6 +1,10 @@
 # Pour-Over Recipe Builder
 
-A responsive browser-based app built with HTML, CSS, and JavaScript using small OOP classes. The current milestone implements the graphical interface, validated inputs, and live hot and iced recipe calculations.
+A responsive browser-based app built with HTML, CSS, and JavaScript using small OOP classes. The current milestone implements the graphical interface, validated hot and iced recipe calculations, and browser-local recipe saving.
+
+## Scope decision
+
+The project scope is recipe building and saving only. An internet recipe search feature was considered and is canceled; the app does not search, import, or fetch recipes from the internet. The research links below document brewing guidance for the lab rules, not an in-app search feature.
 
 ## Run and check it
 
@@ -11,7 +15,7 @@ cd Agentic-Programming
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`. Check both Hot and Iced modes, decimal ratios, synchronized preference controls, invalid values, exact pour totals, ice/server instructions, and responsive layout behavior.
+Then visit `http://localhost:8000`. Check both Hot and Iced modes, decimal ratios, synchronized preference controls, invalid values, exact pour totals, ice/server instructions, saving, refresh persistence, loading, deleting, and responsive layout behavior.
 
 Agent logs:
 
@@ -29,6 +33,10 @@ Agent logs:
 - The temperature result is bounded to 88–96°C. Acidity preference adds up to 2°C, while bitterness preference subtracts up to 2°C. These opposing terms are combined before the bound, so conflicting high preferences do not create extreme settings.
 - Sweetness and body affect the calculated recipe: they change the bounded shares assigned to the bloom, second, third, and final pours. Acidity and bitterness affect temperature and grind together. Thus all four preferences participate in the calculation, with the result kept inside bounded pour and temperature ranges.
 - Preference-to-temperature, grind, and pour-share mappings are **experimental assumptions** for this lab interface. They are a transparent starting heuristic, not a claim that a taste slider directly predicts flavor.
+
+## Saving recipes
+
+Enter a recipe name and select **Save Recipe**. The saved record includes every input and the generated recipe. Saved recipes appear in the list with **Load** and **Delete** actions and persist through page refreshes using `localStorage`. Recipes are saved in the current browser only; clearing browser storage or using another browser/device will not transfer them. The interface reports successful saves, loads, deletes, and storage failures.
 
 ## Research notes
 

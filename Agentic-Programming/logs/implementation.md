@@ -137,3 +137,37 @@ The user requested removal of the fixed ratio prefix while retaining the `coffee
 
 - Manual browser verification is still needed for visual formatting of whole-gram values and mode switching.
 - The 35% iced fraction and taste-adjustment equations remain documented starting assumptions for the lab.
+
+## Milestone 4 — Local recipe saving
+
+### Agent role and work
+
+The implementation agent changed the scope to recipe saving only. Internet recipe search was canceled; no search/import/fetch feature was implemented. The agent added browser-local persistence for named recipes.
+
+### User feedback and decisions
+
+The user requested a recipe name field, Save Recipe button, saved-recipes list with Load/Delete actions, localStorage persistence, complete input/generated-recipe snapshots, restoration of all controls and recipe output, clear save/storage feedback, and a note that recipes remain in the current browser.
+
+### Changes made
+
+- Added the recipe name field and Save Recipe button.
+- Added a saved-recipes panel with Load and Delete actions.
+- Added the `RecipeStorage` class using `localStorage`.
+- Saved dose, ratio, roast, mode, all four preferences, and the generated recipe in each record.
+- Restored dose, ratio, roast radio button, hot/iced radio button, sliders, number inputs, and generated recipe when loading.
+- Added success and error feedback for save, load, delete, missing names, invalid inputs, and storage failures.
+- Added the note that recipes are saved in the current browser.
+- Updated README scope, run/check instructions, and saving documentation.
+
+### Verification results
+
+- Confirmed the save controls, saved-list container, Load/Delete labels, `localStorage` key, input snapshot, generated recipe snapshot, and restore logic are present in the project files.
+- Confirmed the README explicitly cancels internet recipe search and documents browser-local persistence.
+- Ran `git diff --check`; it completed without whitespace errors.
+- No browser session was available for actual click-through save, refresh, load, and delete testing.
+- Node.js is not installed, so `node --check app.js` could not be run.
+
+### Remaining issues
+
+- Manual browser verification is still required for save, page refresh persistence, load restoration, delete behavior, and browser storage failure behavior.
+- Saved records are intentionally local to the current browser and are not synchronized or exported.

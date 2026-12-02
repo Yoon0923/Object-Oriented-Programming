@@ -51,6 +51,15 @@
             </div>
           </fieldset>
           <p id="validation-message" class="validation" role="alert" aria-live="polite"></p>
+          <div class="save-recipe-box">
+            <label for="recipe-name">Recipe name</label>
+            <div class="save-row">
+              <input id="recipe-name" name="recipe-name" type="text" maxlength="80" placeholder="e.g. Saturday morning V60" />
+              <button id="save-recipe" type="button">Save Recipe</button>
+            </div>
+            <p class="storage-note">Recipes are saved in this browser only.</p>
+            <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
+          </div>
         </form>
       </section>
 
@@ -69,6 +78,10 @@
         <div class="panel schedule-card">
           <div class="section-heading"><p class="eyebrow">03 / Pour schedule</p><h2>Follow the pulse</h2></div>
           <div class="table-wrap"><table><thead><tr><th>Pour</th><th>Time</th><th>Amount</th><th>Cumulative</th></tr></thead><tbody id="schedule-body"></tbody></table></div>
+        </div>
+        <div class="panel saved-card">
+          <div class="section-heading"><p class="eyebrow">04 / Your recipes</p><h2>Saved recipes</h2></div>
+          <div id="saved-recipes" class="saved-list"></div>
         </div>
         <p class="footnote">Starting points are guides, not guarantees. Taste and adjust one variable at a time.</p>
       </section>
