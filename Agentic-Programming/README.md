@@ -1,70 +1,165 @@
 # Pour-Over Recipe Builder
 
-A responsive browser-based app built with HTML, CSS, and JavaScript using small OOP classes. The current milestone implements the graphical interface, validated hot and iced recipe calculations, and browser-local recipe saving.
+## Purpose
 
-## Scope decision
+Pour-Over Recipe Builder is a responsive browser application for turning a coffee dose, coffee-to-water ratio, roast level, and independent taste preferences into a starting hot or iced pour-over recipe. It is an ECE 2310 OOP lab application built with HTML, CSS, and JavaScript. Recipes can be named and saved in the current browser; the project does not search for or import internet recipes.
 
-The project scope is recipe building and saving only. An internet recipe search feature was considered and is canceled; the app does not search, import, or fetch recipes from the internet. The research links below document brewing guidance for the lab rules, not an in-app search feature.
+### Concrete usage example
 
-## Run and check it
+With the defaults—20 g dose, 16.7 coffee:water ratio, medium roast, all preferences at 5, and Hot selected—the app produces a 334 g total water budget, 334 g brewing water, 0 g ice, and integer pours of 50 g, 100 g, 90 g, and 94 g. Select Iced for the same inputs and the current 35% ice assumption produces 217 g brewing water, 117 g ice, and pours of 33 g, 65 g, 59 g, and 60 g. Enter a recipe name, select **Save Recipe**, refresh the page, and use **Load** to restore it.
 
-No build tools or dependencies are required. Open `index.html` directly in a browser, or serve the folder locally:
+## Current scope
+
+The implemented scope is recipe calculation and browser-local recipe saving only. Internet recipe search was considered and canceled. The online sources listed below document brewing guidance used to establish baselines; they are not an in-app search or network dependency.
+
+## Inputs and validation
+
+The interface accepts:
+
+- Coffee dose: 1–100 g, in 0.1 g increments.
+- Brew ratio denominator: 1–30, in 0.1 increments. The label is `coffee : water`; the calculation is `dose × denominator`.
+- Roast: exactly `light`, `medium`, or `dark`.
+- Serving mode: exactly `hot` or `iced`.
+- Sweetness, acidity, bitterness, and body: independently 0–10 in 0.1 increments, with synchronized range sliders and number inputs.
+- Recipe name: a non-empty name is required to save; the visible input has an 80-character HTML maximum.
+
+Invalid dose, ratio, preference, roast, mode, or saved-record values produce validation/storage feedback. Invalid saved inputs are rejected before they can replace the current model.
+
+## Outputs and calculation rules
+
+The app displays:
+
+- Total water budget, brewing water, ice, water temperature, and expected yield.
+- Roast/taste-adjusted grind guidance and an explanation of the adjustments.
+- Four pour times, integer pour amounts, and integer cumulative water.
+
+The current implementation uses these rules:
+
+- Total water budget is `dose × ratio`, rounded to one decimal place before it is displayed and used downstream.
+- Hot mode uses the full rounded budget as brewing water and zero ice.
+- Iced mode uses a temporary 35% ice fraction. Brewing water is `Math.round(budget × 0.65)` and ice is `budget − brewing water`, preserving the rounded budget. For example, 330 g becomes 215 g brewing water and 115 g ice because JavaScript `Math.round(214.5)` returns 215.
+- Iced ice is placed in the server before brewing. Pours use brewing water only.
+- Pour amounts are rounded to whole grams for the first pours; the final pour receives the exact remaining whole grams. Cumulative values are summed from those integer pours, so they end exactly at the displayed brewing-water target.
+- Expected yield uses the temporary assumption of 2 g retained brewing water per gram of coffee: `yield = total water budget − 2 × dose`. For iced coffee this estimates the final served amount after server ice melts.
+- Roast baselines are 94°C/light, 92.5°C/medium, and 91°C/dark. The result is bounded to 88–96°C.
+- Acidity can add up to 2°C and move grind finer; bitterness can subtract up to 2°C and move grind coarser. Conflicting preferences combine before bounds are applied.
+- Sweetness and body change the calculated shares of the bloom and later pours. All four preferences therefore affect recipe calculations, not only the explanation.
+- Preference adjustment equations, the 35% ice fraction, and the 2 g/g retention assumption are documented experimental lab assumptions rather than universal brewing laws.
+
+## Priorities and failure conditions
+
+The application prioritizes, in order:
+
+1. Preserve valid user input and prevent invalid state from reaching the calculator.
+2. Preserve the water invariant: hot brewing water equals the budget; iced brewing water plus ice equals the budget.
+3. Preserve integer pour totals: pours and cumulative values must end at brewing water exactly.
+4. Prevent unintended deletion: Delete opens a named confirmation; Cancel, Escape, and backdrop dismissal preserve the record; storage changes occur only after Delete is confirmed.
+5. Preserve valid saved recipes when storage contains malformed records.
+
+Failure behavior includes:
+
+- Invalid roast/mode/input data: show validation feedback and do not replace the current valid state.
+- Malformed top-level storage data: do not use it as recipes; show a clear warning.
+- Malformed records in a valid array: ignore the invalid records, preserve valid records, and show a warning. Valid records are rewritten when possible.
+- Inconsistent recipe snapshots, including invalid pours or pours that do not equal brewing water: reject the record before rendering, loading, or deletion.
+- Storage read/write errors: show a clear browser-storage error.
+
+## OOP design and object communication
+
+The application uses focused classes with simple structural contracts:
+
+- `RecipeInputModel` owns the current dose, ratio, roast, mode, and preference state. It initializes from the shared `DEFAULTS` object.
+- `InputValidator` validates live inputs and complete saved records, including generated recipe snapshots.
+- `RoastAdjustmentProvider` returns roast temperature/grind adjustments.
+- `TasteAdjustmentProvider` converts the four preferences into bounded adjustment inputs.
+- `RecipeCalculator` receives a valid model and the two providers, then returns the generated recipe and pour schedule.
+- `PreferenceControl` owns one slider/number-input pair and reports synchronized changes through a callback.
+- `RecipeStorage` reads, validates, filters, saves, and deletes browser-local records through `localStorage`.
+- `RecipeView` renders recipe output, saved records, status messages, and the delete dialog.
+- `RecipeBuilderApp` coordinates DOM events, model transitions, validation, calculation, storage, loading, reset, and user feedback.
+
+Communication flows from input events to `RecipeBuilderApp`, then through `InputValidator` and `RecipeCalculator`; the resulting recipe goes to `RecipeView`. Save/load/delete operations pass through `RecipeStorage`, with `RecipeBuilderApp` coordinating status and state changes. Loading validates the stored record before assigning the restored model.
+
+### SRP and ISP
+
+Single Responsibility Principle is applied by keeping calculation, validation, storage, control synchronization, rendering, and coordination separate. `RecipeBuilderApp` is intentionally the coordinator rather than duplicating those responsibilities in the view or storage class.
+
+Interface Segregation Principle is represented structurally in JavaScript. Providers only need a `get` method; validation only needs `validate`/`validateRecord`; storage exposes record operations; and controls communicate through one change callback. No interface-only classes or framework abstractions are added solely to imitate nominal interfaces.
+
+## Agent specifications and editing scope
+
+### Implementation agent
+
+- Responsibilities: build and maintain the application, calculation rules, UI, OOP structure, README, and `logs/implementation.md`.
+- Inputs: user requirements, current source, README, review findings, and testing results.
+- Outputs: changes inside `Agentic-Programming`, documented assumptions, implementation verification, and implementation history.
+- Editing scope: application files, README, and implementation log. It does not write review or testing logs on behalf of those agents.
+
+### Review agent
+
+- Responsibilities: inspect correctness, readability, SRP, ISP, validation, accessibility, and documented assumptions.
+- Inputs: current application and project documents.
+- Outputs: findings, severity/context, and suggested fixes in `logs/review.md`.
+- Editing scope: review log only unless explicitly assigned implementation work.
+
+### Testing agent
+
+- Responsibilities: exercise calculations, validation, DOM synchronization, storage, refresh behavior, deletion, reset, malformed data, and keyboard dialog behavior.
+- Inputs: current application and test scenarios derived from requirements and review findings.
+- Outputs: pass/fail results, corrected calculations, and limitations in `logs/testing.md`.
+- Editing scope: testing log and temporary test harnesses only; it does not modify application code.
+
+## Human-in-the-loop development history
+
+The workflow was iterative: the implementation agent proposed the design, the user revised scope and rules, the implementation agent built milestones, the review agent identified confirmed issues, and the testing agent exercised the final code.
+
+- Initial decision: build a responsive graphical OOP app with roast level and independent sweetness, acidity, bitterness, and body preferences.
+- User correction: use “Total water budget,” account for retained water, research brewing sources, document supported guidance versus experimental assumptions, make sweetness/body affect calculations, and keep interfaces simple.
+- Milestone 1: implemented the responsive UI, validation, hot calculation, roast/taste adjustments, and source documentation.
+- User decision: add iced mode and a coffee:water denominator control. The fixed `1 :` ratio prefix was added during one iteration and removed after the user requested only the editable denominator.
+- Milestone 2/3: implemented iced water/ice accounting, brewing-water-only pours, then whole-gram pours with exact totals. The testing agent later corrected the earlier 20 g / 16.5 iced note to the actual JavaScript result of 215 g brewing water and 115 g ice.
+- User decision: cancel internet recipe search and keep the scope on recipe saving. Added named localStorage save/load/delete, refresh persistence, and browser-local messaging.
+- User request: add named delete confirmation and Reset to Defaults while preserving saved recipes. Added the confirmation dialog, reset workflow, shared defaults, and later keyboard accessibility fixes.
+- Review findings: missing roast/mode validation, unsafe malformed-storage assumptions, and incomplete dialog keyboard handling. The implementation agent added enum/record validation, valid-record preservation, warnings, Escape handling, focus trapping, and focus restoration.
+- Testing results: the testing agent’s Chrome harness passed the calculator, validation, synchronized controls, saving/loading/deletion, reset, malformed storage, refresh persistence, Escape, focus wrapping, and focus restoration cases. Its limitations are recorded in `logs/testing.md`.
+
+## Git history evidence
+
+Git history supports at least three substantive development-document and application changes; it supports more than three:
+
+- `8140d35` — **Add first recipe builder implementation**: added the first HTML/CSS/JavaScript app and initial implementation documentation.
+- `14019cf` and `9ec4a8e` — **Add iced recipes and ratio prefix**: added iced calculations, ratio presentation changes, and corresponding log/README updates.
+- `c29d052` — **Add features**: added recipe saving UI, localStorage flow, and implementation history.
+- `5465f13` — **Fixed Errors**: added review findings and implementation fixes for validation/storage/dialog behavior.
+- `3c77168` — **Record testing results and rounding correction**: added testing-agent results and corrected the iced decimal-ratio calculation history.
+- `80f973c` — **Add application screenshots to README**: added the current application screenshots and README documentation update.
+
+Therefore, the requirement for at least three substantive commits is supported by the repository history.
+
+## Execution and checking
+
+No build tools or dependencies are required. From the repository root:
 
 ```powershell
 cd Agentic-Programming
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`. Check both Hot and Iced modes, decimal ratios, synchronized preference controls, invalid values, exact pour totals, ice/server instructions, saving, refresh persistence, loading, deleting, and responsive layout behavior.
+Open `http://localhost:8000` in a browser. Check hot and iced examples, decimal ratios, preference synchronization, invalid values, integer pour totals, saving, refresh, loading, delete cancellation/confirmation, reset preservation, malformed storage warnings, and keyboard dialog behavior.
 
-Agent logs:
+The testing agent verified the current code with a temporary Chrome harness. Node.js, a conventional external test runner, and responsive/screen-reader visual review were unavailable. Remaining limitations include untested storage quota failures, blocked localStorage, visual responsive behavior, screen-reader behavior, and whether the experimental brewing assumptions are appropriate. Review and testing logs provide the detailed evidence and limitations.
 
-- [Implementation agent](logs/implementation.md)
-- [Review agent](logs/review.md)
-- [Testing agent](logs/testing.md)
+## References
 
-## Model and calculation rules
+- [SCA Two-Cup Pour-Over Guidelines](https://sca.coffee/s/best-practices-two-cup-pour-over-brewer.pdf) — baseline temperature, grind, bloom, and timing example.
+- [SCA brewing-temperature research summary](https://sca.coffee/sca-news/25/issue-15/how-hot-is-hot-enough-brew-temperature-sensory-profile-and-consumer-acceptance-of-brewed-coffee-5dj5b) — temperature, grind, extraction, and sensory-profile context.
+- [World Coffee Research Sensory Lexicon](https://worldcoffeeresearch.org/resources/sensory-lexicon) — distinct sensory vocabulary for sweetness, acidity, bitterness, body, and related attributes.
 
-- **Total water budget** is `dose × ratio`, rounded to one decimal place for the displayed budget and downstream calculations. It represents brewing water plus ice, not finished beverage yield.
-- Hot mode assigns the entire budget to brewing water and assigns zero ice. Iced mode uses a documented temporary default of 35% of the total water budget as ice; brewing water is the remaining 65%.
-- In iced mode, place the calculated ice amount in the server before brewing. The brewing-water target is rounded to a whole gram before pours are allocated; every integer pour is calculated from brewing water only, and the pours sum exactly to that displayed target. Ice is the total water budget minus brewing water, so the displayed budget remains consistent and may leave ice with a decimal amount.
-- Expected yield is a temporary assumption: the coffee retains `2 g water per 1 g coffee`, so `yield = total water budget − 2 × dose`. For iced coffee this represents the final served yield after the server ice melts; it is an estimate, not a measured result.
-- Roast baseline temperature is 94°C for light, 92.5°C for medium, and 91°C for dark. Grind guidance starts at medium-fine; light moves finer and dark moves coarser.
-- The temperature result is bounded to 88–96°C. Acidity preference adds up to 2°C, while bitterness preference subtracts up to 2°C. These opposing terms are combined before the bound, so conflicting high preferences do not create extreme settings.
-- Sweetness and body affect the calculated recipe: they change the bounded shares assigned to the bloom, second, third, and final pours. Acidity and bitterness affect temperature and grind together. Thus all four preferences participate in the calculation, with the result kept inside bounded pour and temperature ranges.
-- Preference-to-temperature, grind, and pour-share mappings are **experimental assumptions** for this lab interface. They are a transparent starting heuristic, not a claim that a taste slider directly predicts flavor.
+## Agent logs
 
-## Saving recipes
-
-Enter a recipe name and select **Save Recipe**. The saved record includes every input and the generated recipe. Saved recipes appear in the list with **Load** and **Delete** actions and persist through page refreshes using `localStorage`. Delete opens a confirmation dialog showing the recipe name, with explicit Cancel and Delete choices. **Reset to Defaults** restores the shared initial inputs and recalculates the default recipe without changing saved records. Recipes are saved in the current browser only; clearing browser storage or using another browser/device will not transfer them. The interface reports successful saves, loads, deletes, cancellations, and storage failures.
-
-## Research notes
-
-Supported guidance used for the baseline:
-
-- [SCA Two-Cup Pour-Over Guidelines](https://sca.coffee/s/best-practices-two-cup-pour-over-brewer.pdf) gives a 22 g / 400 g example, 200°F / 93.5°C water, medium-fine grind, a 50 g bloom, and a roughly 2:30–3:00 brew.
-- [SCA brewing-temperature research summary](https://sca.coffee/sca-news/25/issue-15/how-hot-is-hot-enough-brew-temperature-sensory-profile-and-consumer-acceptance-of-brewed-coffee-5dj5b) reports drip-brewing research across 87–93°C and explains that temperature and grind affect extraction; it does not justify a universal taste prediction from temperature alone.
-- [World Coffee Research Sensory Lexicon](https://worldcoffeeresearch.org/resources/sensory-lexicon) supports treating sweetness, acidity, bitterness, and body as distinct sensory vocabulary rather than one combined score.
-
-The app therefore uses the SCA example as a baseline and clearly marks the four-preference adjustment equations as experimental. The initial default (20 g coffee, 16.7 ratio, medium roast, all preferences 5) is also a temporary assumption.
-
-## OOP design and ISP
-
-The classes are intentionally small: `RecipeInputModel` stores state, `InputValidator` checks it, the two adjustment providers supply rule data, `RecipeCalculator` performs calculations, `PreferenceControl` synchronizes one pair of controls, `RecipeView` renders results, and `RecipeBuilderApp` coordinates events.
-
-JavaScript does not require formal interfaces. ISP is represented by structural, focused contracts: the coordinator only needs a validator, calculator, and view with their small methods; the calculator only needs providers exposing `get`; and each preference control only needs an `onChange` callback. This keeps interfaces narrow without creating interface-only classes or an unnecessary framework.
-
-## AI Agent Roles
-
-- Implementation agent — builds the interface and recipe logic.
-- Review agent — evaluates correctness, readability, SRP, and ISP.
-- Testing agent — tests calculations, inputs, and interface behavior.
-
-## Development Log
-
-- Created the project folder and initial README.
-- Updated the plan to include a graphical web interface, roast levels, and adjustable taste preferences.
-- Agent-specific planning and milestone history are maintained in `logs/implementation.md`, `logs/review.md`, and `logs/testing.md`.
+- [Implementation agent log](logs/implementation.md)
+- [Review agent log](logs/review.md)
+- [Testing agent log](logs/testing.md)
 
 ## Screenshots
 

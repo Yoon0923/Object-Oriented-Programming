@@ -306,3 +306,40 @@ The testing agent verified the current JavaScript implementation in Chrome using
 - Storage quota failures and unavailable/blocked localStorage were not simulated.
 - The documented brewing assumptions were not evaluated for suitability; only implementation behavior was tested.
 - No Node.js syntax check or external test runner was available.
+
+## Milestone 7 — Development-document revision
+
+### Agent role and work
+
+The implementation agent reviewed the current application, `README.md`, `logs/implementation.md`, `logs/review.md`, `logs/testing.md`, and Git history. The README was rewritten as the current development document rather than a short milestone summary.
+
+### User feedback and decisions
+
+The user requested that the development document cover purpose and usage, inputs and validation, priorities and failure conditions, class communication, SRP/ISP, agent specifications and editing scope, the actual human-in-the-loop workflow, execution instructions, limitations, online references, and Git-history evidence for at least three substantive revisions.
+
+### Changes made
+
+- Reorganized README around the actual implemented application.
+- Added a concrete 20 g / 16.7 usage example for hot and iced modes.
+- Documented actual input limits, output behavior, rounding, water invariants, storage validation, and deletion safeguards.
+- Documented current class responsibilities, object communication, SRP, and structural ISP.
+- Documented implementation, review, and testing agent responsibilities, inputs, outputs, and editing scopes.
+- Consolidated the actual human-in-the-loop sequence, including user decisions, review findings, fixes, and testing-agent results.
+- Added Git commit evidence and reported more than three substantive revisions: `8140d35`, `14019cf`/`9ec4a8e`, `c29d052`, `5465f13`, `3c77168`, and `80f973c`.
+- Preserved links to all three agent logs, online references, and screenshots.
+
+### Agent-performed verification results
+
+- Inspected the current code to ensure README claims match implemented validation limits, calculation rules, storage behavior, dialog behavior, reset behavior, and class structure.
+- Read all three agent logs and preserved their history, test attribution, and limitations.
+- Inspected Git statistics for the cited commits and confirmed that the repository supports more than three substantive changes.
+- Ran `git diff --check`; it completed without whitespace errors.
+
+### User-reported checks
+
+No new browser checks were reported for this documentation-only milestone. Existing user-reported checks remain preserved in the verification history above.
+
+### Remaining issues
+
+- The README accurately retains the testing agent's limitations: no storage-quota simulation, no blocked-localStorage simulation, no responsive/screen-reader visual review, and no evaluation of experimental brewing assumptions.
+- The documentation revision itself does not replace runtime or accessibility testing.
