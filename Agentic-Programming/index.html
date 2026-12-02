@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A coffee-themed pour-over recipe builder." />
+    <title>Pour Over Recipe Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <p class="eyebrow">ECE 2310 · Coffee Lab</p>
+        <h1>Pour-over, dialed in.</h1>
+        <p class="intro">Build a starting recipe around your coffee and the cup you want to taste.</p>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="panel inputs-panel" aria-labelledby="inputs-heading">
+        <div class="section-heading"><p class="eyebrow">01 / Inputs</p><h2 id="inputs-heading">Set your coffee</h2></div>
+        <form id="recipe-form" novalidate>
+          <div class="form-grid two-up">
+            <label> Coffee dose <span class="unit">g</span>
+              <input id="dose" name="dose" type="number" min="1" max="100" step="0.1" value="20" required />
+            </label>
+            <label> Brew ratio <span class="unit">water : coffee</span>
+              <input id="ratio" name="ratio" type="number" min="1" max="30" step="0.1" value="16.7" required />
+            </label>
+          </div>
+          <fieldset>
+            <legend>Roast level</legend>
+            <div class="segmented-control">
+              <label><input type="radio" name="roast" value="light" /> <span>Light</span></label>
+              <label><input type="radio" name="roast" value="medium" checked /> <span>Medium</span></label>
+              <label><input type="radio" name="roast" value="dark" /> <span>Dark</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Preferences <span class="legend-help">0 = low · 10 = high</span></legend>
+            <div id="preferences" class="preference-list"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Serve it</legend>
+            <div class="segmented-control mode-control">
+              <label><input type="radio" name="mode" value="hot" checked /> <span>Hot</span></label>
+              <label><input type="radio" name="mode" value="iced" /> <span>Iced <small>coming next</small></span></label>
+            </div>
+          </fieldset>
+          <p id="validation-message" class="validation" role="alert" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="results-column" aria-live="polite">
+        <div class="panel recipe-card">
+          <div class="section-heading"><p class="eyebrow">02 / Starting recipe</p><h2>Your brew map</h2></div>
+          <div class="metrics-grid">
+            <div class="metric"><span>Total water budget</span><strong id="water-budget">—</strong><small>Dose × ratio</small></div>
+            <div class="metric"><span>Brewing water</span><strong id="brewing-water">—</strong><small id="ice-amount">Hot recipe</small></div>
+            <div class="metric"><span>Water temperature</span><strong id="temperature">—</strong><small>At the coffee bed</small></div>
+            <div class="metric"><span>Expected yield</span><strong id="yield">—</strong><small>After coffee retention</small></div>
+          </div>
+          <div class="guidance-row"><div><span class="label">Grind guidance</span><p id="grind">—</p></div><div><span class="label">Recipe note</span><p id="recipe-note">—</p></div></div>
+        </div>
+
+        <div class="panel schedule-card">
+          <div class="section-heading"><p class="eyebrow">03 / Pour schedule</p><h2>Follow the pulse</h2></div>
+          <div class="table-wrap"><table><thead><tr><th>Pour</th><th>Time</th><th>Amount</th><th>Cumulative</th></tr></thead><tbody id="schedule-body"></tbody></table></div>
+        </div>
+        <p class="footnote">Starting points are guides, not guarantees. Taste and adjust one variable at a time.</p>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
