@@ -25,9 +25,9 @@ Agent logs:
 
 ## Model and calculation rules
 
-- **Total water budget** is `dose × ratio`. It represents brewing water plus ice, not finished beverage yield.
+- **Total water budget** is `dose × ratio`, rounded to one decimal place for the displayed budget and downstream calculations. It represents brewing water plus ice, not finished beverage yield.
 - Hot mode assigns the entire budget to brewing water and assigns zero ice. Iced mode uses a documented temporary default of 35% of the total water budget as ice; brewing water is the remaining 65%.
-- In iced mode, place the calculated ice amount in the server before brewing. The brewing-water target is rounded to a whole gram before pours are allocated; every integer pour is calculated from brewing water only, and the pours sum exactly to that displayed target. Ice is the total budget minus brewing water.
+- In iced mode, place the calculated ice amount in the server before brewing. The brewing-water target is rounded to a whole gram before pours are allocated; every integer pour is calculated from brewing water only, and the pours sum exactly to that displayed target. Ice is the total water budget minus brewing water, so the displayed budget remains consistent and may leave ice with a decimal amount.
 - Expected yield is a temporary assumption: the coffee retains `2 g water per 1 g coffee`, so `yield = total water budget − 2 × dose`. For iced coffee this represents the final served yield after the server ice melts; it is an estimate, not a measured result.
 - Roast baseline temperature is 94°C for light, 92.5°C for medium, and 91°C for dark. Grind guidance starts at medium-fine; light moves finer and dark moves coarser.
 - The temperature result is bounded to 88–96°C. Acidity preference adds up to 2°C, while bitterness preference subtracts up to 2°C. These opposing terms are combined before the bound, so conflicting high preferences do not create extreme settings.

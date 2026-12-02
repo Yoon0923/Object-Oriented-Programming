@@ -239,3 +239,43 @@ The inspected code currently contains the responsive graphical app, roast-level 
 - User-reported browser checks now cover save persistence after refresh, loading, delete cancellation, confirmed deletion, and reset preservation. Manual verification is still unreported for dialog focus, slider synchronization, validation display, and responsive presentation.
 - Review and testing agents still need to maintain their own logs and perform their assigned evaluations.
 - The iced fraction and preference-adjustment equations remain documented experimental assumptions.
+
+## Milestone 6 — Review-confirmed validation and dialog accessibility fixes
+
+### Agent role and work
+
+The implementation agent read `logs/review.md`, inspected the current code, and addressed the review agent's confirmed issues around enum validation, malformed saved data, and keyboard behavior in the delete dialog.
+
+### User feedback and decisions
+
+The user requested that the confirmed review issues be fixed: validate roast and serving mode values, reject invalid saved inputs before changing current state, validate stored data and recipe records while preserving valid records, add Escape cancellation, keep Tab focus inside the dialog, restore focus after closing, clarify rounding in the README, and update this log with actual results and remaining work.
+
+### Changes made
+
+- Extended `InputValidator` to require roast values `light`, `medium`, or `dark`, serving modes `hot` or `iced`, valid preference objects, and valid numeric fields.
+- Added stored-record validation for IDs, names, inputs, generated recipe fields, roast/mode consistency, integer pours, cumulative totals, and pour/brewing-water consistency.
+- Updated `RecipeStorage` to ignore malformed records, preserve valid records, rewrite the valid subset when possible, and expose a clear warning. Malformed top-level storage data is reported without being used.
+- Validated a loaded record before assigning it to `this.model`, so invalid saved inputs cannot replace the current state.
+- Validated records before saving and filtered storage before rendering, loading, or deleting.
+- Added Escape-key cancellation to the delete dialog.
+- Added a Tab/Shift+Tab focus trap between Cancel and Delete.
+- Stored the triggering Delete button and restore focus to it after cancellation; after confirmed deletion, focus falls back to Save Recipe if the original button was removed.
+- Updated README rounding documentation: the budget is rounded to one decimal for display/downstream calculations, brewing water is rounded to a whole gram, and integer pours allocate the exact brewing-water target.
+
+### Agent-performed verification results
+
+- Inspected the updated code and confirmed explicit roast/mode allowlists, record validation, malformed-storage warnings, valid-record preservation, pre-assignment load validation, Escape handling, focus trapping, and focus restoration paths.
+- Searched the project files to confirm the updated one-decimal budget and whole-gram brewing-water rules are documented.
+- Ran `git diff --check`; it completed without whitespace errors.
+- Checked for available JavaScript/browser runtimes; Node.js and browser automation were unavailable in the environment.
+- No runtime browser test or malformed-localStorage interaction was performed by the implementation agent.
+
+### User-reported checks
+
+No new user-reported checks were provided for this milestone.
+
+### Remaining issues
+
+- Browser verification is still needed for malformed localStorage recovery, invalid roast/mode records, Escape cancellation, Tab focus trapping, and focus restoration.
+- Existing user-reported save/load/delete/reset checks remain recorded above; this milestone did not repeat them.
+- The iced fraction and taste-adjustment equations remain documented experimental assumptions.
