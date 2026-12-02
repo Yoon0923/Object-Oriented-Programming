@@ -27,8 +27,8 @@
             <label> Coffee dose <span class="unit">g</span>
               <input id="dose" name="dose" type="number" min="1" max="100" step="0.1" value="20" required />
             </label>
-            <label> Brew ratio <span class="unit">water : coffee</span>
-              <input id="ratio" name="ratio" type="number" min="1" max="30" step="0.1" value="16.7" required />
+            <label> Brew ratio <span class="unit">coffee : water</span>
+              <span class="ratio-input"><span aria-hidden="true">1 :</span><input id="ratio" name="ratio" type="number" min="1" max="30" step="0.1" value="16.7" aria-label="water denominator in coffee to water ratio" required /></span>
             </label>
           </div>
           <fieldset>
@@ -47,7 +47,7 @@
             <legend>Serve it</legend>
             <div class="segmented-control mode-control">
               <label><input type="radio" name="mode" value="hot" checked /> <span>Hot</span></label>
-              <label><input type="radio" name="mode" value="iced" /> <span>Iced <small>coming next</small></span></label>
+              <label><input type="radio" name="mode" value="iced" /> <span>Iced</span></label>
             </div>
           </fieldset>
           <p id="validation-message" class="validation" role="alert" aria-live="polite"></p>
@@ -59,7 +59,7 @@
           <div class="section-heading"><p class="eyebrow">02 / Starting recipe</p><h2>Your brew map</h2></div>
           <div class="metrics-grid">
             <div class="metric"><span>Total water budget</span><strong id="water-budget">—</strong><small>Dose × ratio</small></div>
-            <div class="metric"><span>Brewing water</span><strong id="brewing-water">—</strong><small id="ice-amount">Hot recipe</small></div>
+            <div class="metric"><span>Brewing water</span><strong id="brewing-water">—</strong><small id="ice-amount">Ice: —</small></div>
             <div class="metric"><span>Water temperature</span><strong id="temperature">—</strong><small>At the coffee bed</small></div>
             <div class="metric"><span>Expected yield</span><strong id="yield">—</strong><small>After coffee retention</small></div>
           </div>

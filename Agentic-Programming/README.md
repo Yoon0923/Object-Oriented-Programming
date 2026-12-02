@@ -1,6 +1,6 @@
 # Pour-Over Recipe Builder
 
-A responsive browser-based app built with HTML, CSS, and JavaScript using small OOP classes. The current milestone implements the graphical interface, validated inputs, and a live hot-recipe calculation. Iced-water balancing is intentionally reserved for the next milestone.
+A responsive browser-based app built with HTML, CSS, and JavaScript using small OOP classes. The current milestone implements the graphical interface, validated inputs, and live hot and iced recipe calculations.
 
 ## Run and check it
 
@@ -11,7 +11,7 @@ cd Agentic-Programming
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`. Check that changing either control for each preference updates the other, invalid values show a message, and valid changes update temperature, grind guidance, yield, and the pour schedule. Resize the browser to verify that the two-column desktop layout collapses into a mobile layout.
+Then visit `http://localhost:8000`. Check both Hot and Iced modes, decimal ratios, synchronized preference controls, invalid values, exact pour totals, ice/server instructions, and responsive layout behavior.
 
 Agent logs:
 
@@ -22,8 +22,9 @@ Agent logs:
 ## Model and calculation rules
 
 - **Total water budget** is `dose × ratio`. It represents brewing water plus ice, not finished beverage yield.
-- The current hot recipe assigns the entire budget to brewing water and assigns zero ice.
-- Expected yield is a temporary assumption: the coffee retains `2 g water per 1 g coffee`, so `yield = water budget − 2 × dose`. This is an estimate, not a measured result.
+- Hot mode assigns the entire budget to brewing water and assigns zero ice. Iced mode uses a documented temporary default of 35% of the total water budget as ice; brewing water is the remaining 65%.
+- In iced mode, place the calculated ice amount in the server before brewing. Every pour is calculated from brewing water only, and rounded pour amounts sum exactly to the displayed brewing-water amount.
+- Expected yield is a temporary assumption: the coffee retains `2 g water per 1 g coffee`, so `yield = total water budget − 2 × dose`. For iced coffee this represents the final served yield after the server ice melts; it is an estimate, not a measured result.
 - Roast baseline temperature is 94°C for light, 92.5°C for medium, and 91°C for dark. Grind guidance starts at medium-fine; light moves finer and dark moves coarser.
 - The temperature result is bounded to 88–96°C. Acidity preference adds up to 2°C, while bitterness preference subtracts up to 2°C. These opposing terms are combined before the bound, so conflicting high preferences do not create extreme settings.
 - Sweetness and body affect the calculated recipe: they change the bounded shares assigned to the bloom, second, third, and final pours. Acidity and bitterness affect temperature and grind together. Thus all four preferences participate in the calculation, with the result kept inside bounded pour and temperature ranges.

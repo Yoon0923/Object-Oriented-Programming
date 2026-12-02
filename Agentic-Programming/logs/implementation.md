@@ -64,3 +64,40 @@ The first milestone scope was the approved implementation target. Iced-water bal
 - Preference equations remain experimental heuristics and need review against lab expectations.
 - Browser interaction and responsive visual behavior still need manual verification.
 - A browser test harness or Node.js-enabled environment would allow stronger automated checks.
+
+## Milestone 2 — Brew-ratio presentation and iced recipes
+
+### Agent role and work
+
+The implementation agent changed the ratio control and extended the recipe calculator for iced coffee.
+
+### User feedback and decisions
+
+The user requested a fixed `1 :` ratio prefix with an editable denominator, a `coffee : water` label, enabled iced mode, separate brewing-water and ice amounts, a documented ice fraction, exact rounded pour totals, server-ice instructions, and hot/iced switching behavior.
+
+### Changes made
+
+- Changed the ratio label to `coffee : water` and added a fixed `1 :` prefix. The editable denominator remains the value used in `dose × denominator`.
+- Enabled Iced mode and removed the “coming next” text.
+- Added a temporary documented iced default of 35% of the total water budget as ice, leaving 65% as brewing water.
+- Displayed active mode through the recipe summary (`Ice: 0 g · Hot` or `Ice: ... g · Iced`).
+- Calculated iced pours from brewing water only.
+- Made the final rounded pour the remainder so displayed pour amounts sum exactly to displayed brewing water.
+- Added iced instructions to place ice in the server before brewing.
+- Kept roast and all four preference adjustments in the shared calculator path for both modes.
+- Updated README rules, run/check instructions, and estimated-yield wording for iced coffee.
+
+### Verification results
+
+- Ran a calculation check for 20 g at ratio 16.7: total budget 334 g; hot mode 334 g brewing water and 0 g ice; iced mode 217.1 g brewing water and 116.9 g ice; iced pours summed to 217.1 g.
+- Ran a decimal-ratio check for 20 g at ratio 16.5: total budget 330 g; iced mode 214.5 g brewing water and 115.5 g ice; iced pours summed to 214.5 g.
+- Confirmed the ratio prefix, `coffee : water` label, iced-mode calculation, 35% assumption, brewing-water-only pours, and server instructions with source searches in the project files.
+- Confirmed validation now checks dose and ratio increments as well as their ranges; a ratio such as 16.55 is rejected while 16.5 is accepted.
+- Ran `git diff --check`; it completed without whitespace errors.
+- Node.js remains unavailable, so `node --check app.js` could not be run.
+- No interactive browser test was performed by the implementation agent.
+
+### Remaining issues
+
+- Manual browser verification is still needed for radio-button mode switching, number-input validation, slider synchronization, and responsive layout.
+- The 35% iced fraction and taste-adjustment equations remain documented starting assumptions for the lab and may need review-agent feedback.
