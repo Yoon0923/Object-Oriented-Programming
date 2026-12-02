@@ -279,3 +279,30 @@ No new user-reported checks were provided for this milestone.
 - Browser verification is still needed for malformed localStorage recovery, invalid roast/mode records, Escape cancellation, Tab focus trapping, and focus restoration.
 - Existing user-reported save/load/delete/reset checks remain recorded above; this milestone did not repeat them.
 - The iced fraction and taste-adjustment equations remain documented experimental assumptions.
+
+## Testing-agent correction and results
+
+The testing agent verified the current JavaScript implementation in Chrome using a temporary harness that loaded the actual application code. This corrects the earlier implementation-agent check for 20 g at ratio 16.5: the earlier note used a different rounding result. The current JavaScript uses `Math.round`, so `330 g × 65% = 214.5 g` becomes **215 g brewing water**, with **115 g ice**, preserving `215 + 115 = 330 g`. The current integer pours are **32, 65, 58, and 60 g**, with cumulative water ending at 215 g.
+
+### Testing-agent passing results
+
+- Hot 20 g / 16.7: 334 g budget, 334 g brewing water, 0 g ice, pours 50/100/90/94 g.
+- Iced 20 g / 16.7: 334 g budget, 217 g brewing water, 117 g ice, pours 33/65/59/60 g.
+- Hot decimal ratio 20 g / 16.5: 330 g budget, 330 g brewing water, 0 g ice.
+- Iced decimal ratio 20 g / 16.5: 330 g budget, 215 g brewing water, 115 g ice, pours 32/65/58/60 g.
+- Unknown roast and serving-mode values were rejected.
+- Invalid non-0.1 input was rejected.
+- Slider-to-number and number-to-slider synchronization passed.
+- Named save, load, delete cancellation, confirmed deletion, reset defaults, and reset preservation passed.
+- Malformed array entries were ignored while valid records were preserved and a warning was shown.
+- Malformed top-level storage was handled safely and a new valid save succeeded.
+- Refresh persistence passed.
+- Escape cancellation, Shift+Tab focus wrapping, and focus restoration after dialog close passed.
+
+### Testing-agent limitations
+
+- Testing used headless Chrome and a temporary DOM harness rather than a manually operated browser window.
+- Responsive layout, visual styling, navigation outside the delete dialog, and screen-reader behavior were not visually reviewed.
+- Storage quota failures and unavailable/blocked localStorage were not simulated.
+- The documented brewing assumptions were not evaluated for suitability; only implementation behavior was tested.
+- No Node.js syntax check or external test runner was available.
