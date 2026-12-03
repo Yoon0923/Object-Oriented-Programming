@@ -133,6 +133,38 @@ the prompts clearer and more specific before sending them to
 the coding agents in VS Code. As development progressed,
 I updated the prompts based on the app’s behavior, my own
 testing, and the agents’ feedback.
+### Original Request and Refined Prompt
+
+My original request in ChatGPT was:
+
+I’d like users to confirm before deleting a saved recipe. When they click Delete, a dialog should display the recipe name and provide Cancel and Delete buttons. Cancel should keep the recipe, while confirming should remove it from both the saved list and browser storage. I’d also like a “Reset to Defaults” button that restores the original coffee dose, brew ratio, roast level, taste preferences, and Hot/Iced selection. 
+
+ChatGPT helped turn this request into a more specific implementation prompt:
+
+> Please add these features:
+>
+> 1. Delete confirmation
+> - When Delete is clicked, ask for confirmation and show
+>   the saved recipe's name.
+> - Provide Cancel and Delete options.
+> - Delete only after confirmation.
+> - Update the saved-recipes list and localStorage.
+>
+> 2. Reset to defaults
+> - Add a "Reset to Defaults" button.
+> - Restore the initial coffee dose, brew ratio, roast level,
+>   taste preferences, and Hot/Iced selection.
+> - Synchronize all sliders and number inputs.
+> - Clear the recipe name field and validation messages.
+> - Recalculate and display the default recipe.
+> - Preserve all saved recipes.
+> - Use one shared definition of defaults for startup and reset.
+>
+> Verify cancellation, confirmed deletion, reset behavior,
+> and saved-recipe persistence after refreshing.
+> Update README.md and logs/implementation.md.
+
+The refined prompt explained how deletion and reset should work, what to test, and which documents to update.
 
 ## How the Agents Complemented Each Other
 
