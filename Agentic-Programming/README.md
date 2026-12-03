@@ -125,6 +125,31 @@ Interface Segregation Principle is represented structurally in JavaScript. Provi
 - Outputs: pass/fail results, corrected calculations, and limitations in `logs/testing.md`.
 - Editing scope: testing log and temporary test harnesses only; it does not modify application code.
 
+## Prompting Process
+
+I first drafted prompts describing my project goals and desired
+features. I then used a separate ChatGPT conversation to make
+the prompts clearer and more specific before sending them to
+the coding agents in VS Code. As development progressed,
+I updated the prompts based on the app’s behavior, my own
+testing, and the agents’ feedback.
+
+## How the Agents Complemented Each Other
+
+The implementation agent built the interface and recipe logic.
+The review agent checked the code against the design and OOP
+principles, identifying missing validation and storage-handling
+issues. I reviewed these findings and asked the implementation
+agent to make corrections.
+
+The testing agent then checked the actual application behavior.
+It verified calculations, saved recipes, reset behavior, and
+keyboard controls. It also found a rounding discrepancy in an
+earlier log, which was corrected in the documentation.
+
+I remained responsible for choosing features, evaluating the
+agents’ suggestions, and deciding which changes to make.
+
 ## Human-in-the-loop development history
 
 The workflow was iterative: the implementation agent proposed the design, the user revised scope and rules, the implementation agent built milestones, the review agent identified confirmed issues, and the testing agent exercised the final code.
